@@ -62,6 +62,7 @@ def verify_schedule(root):
         raise ValueError("Missing or misordered historical calendar months")
     settled = {}
     referenced = set()
+    settlement_references = set()
     count = 0
     for month, record in schedule.items():
         if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", month):
@@ -117,12 +118,29 @@ def verify_schedule(root):
                 raise ValueError(f"Incomplete settled record for {month}")
             if not SHA.fullmatch(record["settlement_sha256"]) or not SHA.fullmatch(record["settlement_row_proof_id"]):
                 raise ValueError(f"Missing settlement evidence for {month}")
+            settlement_references.add(f"{month}.json")
+            payload = (root / "proof/settlements" / f"{month}.json").read_bytes()
+            evidence = json.loads(payload)
+            if (sha256(payload).hexdigest() != record["settlement_sha256"] or evidence["delivery_month"] != month
+                    or evidence["settlement_row_proof_id"] != record["settlement_row_proof_id"]
+                    or set(evidence["rounds"]) != set(rounds) or not SHA.fullmatch(evidence["flow_sha256"])
+                    or not evidence["delivery_sources_sha256"]
+                    or not all(SHA.fullmatch(x) for x in evidence["delivery_sources_sha256"])):
+                raise ValueError(f"Settlement evidence differs for {month}")
+            for number, round_proof in evidence["rounds"].items():
+                if (set(round_proof) != {"commitment", "result_sha256", "fills_sha256"}
+                        or round_proof["commitment"] != rounds[number]["commitment"]
+                        or len(round_proof["result_sha256"]) != 2
+                        or not all(SHA.fullmatch(h) for h in (*round_proof["result_sha256"], round_proof["fills_sha256"]))):
+                    raise ValueError(f"Settlement evidence differs for {month} round {number}")
             settled[month] = record["settlement_row_proof_id"]
     if count != 169:
         raise ValueError(f"Expected 169 historical auction rounds, found {count}")
     actual = {p.name for p in (root / "proof/commitments").iterdir() if p.name != ".gitkeep"}
     if actual != referenced:
         raise ValueError("Commitment directory and registered evidence differ")
+    if {p.name for p in (root / "proof/settlements").glob("*.json")} != settlement_references:
+        raise ValueError("Settlement directory and registered evidence differ")
     return settled, count
 
 

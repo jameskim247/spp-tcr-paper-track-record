@@ -5,3 +5,5 @@
 Private order payloads and salts remain in the engine. Public proofs establish chronology and integrity of evidence. Awards and P&L are hypothetical. Corrections use separate revision evidence referencing the original record.
 
 When a round has no timely seal, the publisher records `missed` with its post-close observation time. A delivery with a missed round remains `incomplete` in the schedule and stays outside the monthly performance CSV.
+
+For a completed delivery, `settlements/<delivery-month>.json` links the monthly row to the signed commitment of each round and to digests of the auction, funding, and delivery inputs used by the simulation.
