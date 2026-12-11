@@ -1,0 +1,3 @@
+case_id,time_axis,window_start,window_end,observations,modeled_net_trading_pnl_usd,max_drawdown_from_prior_peak_usd,worst_period,worst_period_pnl_usd,proof_id
+may_2023,delivery_month,2023-05,2023-05,1,-266274.362128,-266274.362128,2023-05,-266274.362128,d60980e5c0a8779d6cdb53217c2f7d16f6c86f8a3c7988e0f2fb6603353fd47f
+feb_may_2026,date,2026-02-24,2026-05-17,83,42355.391853,-310634.632917,2026-03-27,-46385.047580,e559a668a96383a4c254e7d7f4fa57c07a612cdaeb93eb9453db4d18fdcf5c54
