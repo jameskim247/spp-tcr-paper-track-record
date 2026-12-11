@@ -1,6 +1,6 @@
 """Verify the published SPP record without market credentials."""
 import csv
-from datetime import datetime
+from datetime import datetime, timezone
 from hashlib import sha256
 import json
 from math import fsum, isclose, isfinite, sqrt
@@ -80,13 +80,21 @@ def verify_schedule(root):
                 raise ValueError(f"Invalid historical round status for {month}")
             count += len(rounds)
             continue
+        if status not in ("preparation", "incomplete", "settled"):
+            raise ValueError(f"Invalid forward month status for {month}")
         for round_no, event in rounds.items():
             opens, cutoff, closes = (datetime.fromisoformat(event[name]) for name in ("opens", "cutoff", "closes"))
             if (not all(t.utcoffset() is not None for t in (opens, cutoff, closes))
                     or not opens <= cutoff < closes or event["calendar_url"] != CALENDAR
                     or not SHA.fullmatch(event["calendar_sha256"])):
                 raise ValueError(f"Bad calendar registration for {month} round {round_no}")
-            if event["status"] in ("sealed", "reconciled", "settled", "stand_down"):
+            state = event["status"]
+            if state == "missed":
+                recorded = datetime.fromisoformat(event["recorded_at"])
+                if (recorded.utcoffset() is None or not closes <= recorded <= datetime.now(timezone.utc)
+                        or "commitment" in event):
+                    raise ValueError(f"Invalid missed disposition for {month} round {round_no}")
+            elif state in ("sealed", "reconciled", "settled", "stand_down"):
                 stem = f"{month.replace('-', '')}-r{round_no}"
                 commitment = root / "proof/commitments" / f"{stem}.json"
                 receipt = commitment.with_suffix(".tsr")
@@ -100,6 +108,10 @@ def verify_schedule(root):
                         or (event["status"] == "stand_down") != (manifest["decision"] == "stand_down")
                         or not cutoff <= verify_timestamp(digest, receipt) < closes):
                     raise ValueError(f"Invalid commitment for {stem}")
+            elif state != "preparation" or "commitment" in event or "recorded_at" in event:
+                raise ValueError(f"Invalid forward status for {month} round {round_no}")
+        if (status == "incomplete") != any(event["status"] == "missed" for event in rounds.values()):
+            raise ValueError(f"Forward month status differs from its round dispositions for {month}")
         if status == "settled":
             if any(event["status"] not in ("settled", "stand_down") for event in rounds.values()):
                 raise ValueError(f"Incomplete settled record for {month}")
