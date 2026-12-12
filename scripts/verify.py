@@ -16,7 +16,7 @@ DAILY_DD = "max_daily_pnl_drawdown_usd"
 MONTHLY_DD = "max_monthly_pnl_drawdown_usd"
 BRIDGE = (
     "modeled_filled_mwh", "congestion_settlement_usd", "auction_acquisition_pnl_usd",
-    "modeled_price_impact_cost_usd", "settlement_funding_shortfall_usd",
+    "settlement_funding_shortfall_usd",
     "settlement_payback_usd", "auction_fees_usd", "financing_cost_usd",
 )
 CORE = ("delivery_month", PNL, DD, *BRIDGE)
@@ -153,15 +153,15 @@ def verify(root=ROOT):
     pnl, drawdowns = [], []
     for row in series:
         values = [float(row[key]) for key in (PNL, DD, *BRIDGE)]
-        net, dd, filled, payout, price, impact, shortfall, payback, fee, financing = values
+        net, dd, filled, payout, price, shortfall, payback, fee, financing = values
         month = row["delivery_month"]
-        if not all(map(isfinite, values)) or min(filled, impact, shortfall, payback, fee, financing) < 0:
+        if not all(map(isfinite, values)) or min(filled, shortfall, payback, fee, financing) < 0:
             raise ValueError(f"Invalid numeric value for {month}")
         if month.endswith("-06") and any(values[i] for i in (0, *range(2, len(values)))):
             raise ValueError(f"Idle delivery has activity for {month}")
         if month in settled and settled[month] != row["proof_id"]:
             raise ValueError(f"Settlement proof differs for {month}")
-        check(net, payout + price - impact - shortfall + payback - fee - financing)
+        check(net, payout + price - shortfall + payback - fee - financing)
         equity += net
         peak = max(0.0, peak, equity)
         check(dd, equity - peak)

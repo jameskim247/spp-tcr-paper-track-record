@@ -1,11 +1,13 @@
 """Render the public overview, chart, PDF and snapshot from the verified record."""
 from collections import defaultdict
+from statistics import mean, stdev
 from pathlib import Path
 import textwrap
 from zipfile import ZIP_DEFLATED, ZipFile
 
 import matplotlib
 matplotlib.use("Agg")
+matplotlib.rcParams["text.parse_math"] = False
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 from verify import CORE, DAILY_DD, DD, FUNDING, MONTHLY_DD, PNL, ROOT, SUMMARY, read
@@ -39,8 +41,13 @@ def render(root=ROOT):
     years = [(year if (i < len(annual)-1 or end.endswith("-12")) else f"{year} through {end}",
               dollars(value)) for i, (year, value) in enumerate(annual.items())]
     table = "\n".join(f"| {year} | {pnl} |" for year, pnl in years)
+    def period(values):
+        return f"{dollars(12*mean(values))}/year at {12**.5*mean(values)/stdev(values):.3f} Sharpe"
+    pnls = [float(r[PNL]) for r in monthly]
+    early, recent = period(pnls[:36]), period(pnls[36:107])
+    excluding = dollars((sum(pnls[:36])-max(pnls[:36]))/3)
     basis = ("These hypothetical results use 35% exact-product and 52.5% shared non-hub endpoint caps, "
-             "quarter impact and assumed ordinary collateral eligibility. P&L includes funding shortfalls, "
+             "published clearing prices and assumed ordinary collateral eligibility. P&L includes funding shortfalls, "
              "paybacks, auction fees and financing. November 2026 includes estimated settlement adjustments. "
              "Actual awards and costs can differ. The strategy was selected retrospectively from 147 sizing cases.")
     readme = f"""# CurrentIQ | SPP TCR Trading
@@ -70,9 +77,9 @@ Annualized modeled P&L was **{annualized}**. Peak modeled funding was **{funding
 
 ### Annualized monthly P&L Sharpe
 
-**{sharpe:.3f}** across all 107 months, including nine scheduled idle Junes. In 2018–2020 the strategy earned **$500,441/year at 1.385 Sharpe**. In 2021–November 2026 it earned **$2,041,686/year at 2.461 Sharpe**. [Calculation source](data/core/monthly.csv)
+**{sharpe:.3f}** across all 107 months, including nine scheduled idle Junes. In 2018–2020 the strategy earned **{early}**. In 2021–November 2026 it earned **{recent}**. [Calculation source](data/core/monthly.csv)
 
-**Basis.** {basis} [Accounting and fill assumptions](data/core/README.md)
+{basis} The December 11, 2026 restatement uses the original submitted bids. [Accounting and fill assumptions](data/core/README.md)
 
 ## Data and verification
 
@@ -102,7 +109,7 @@ January 2018–November 2026 historical simulation. The 7× strategy compares hi
 | Maximum daily drawdown | {daily_dd} |
 | Peak modeled funding | {funding} |
 
-In 2018–2020 the record averaged $500,441/year and Sharpe 1.385. Zeroing its best early month leaves $350,462/year. In 2021–November 2026 the record averaged $2,041,686/year and Sharpe 2.461.
+In 2018–2020 the record averaged {early}. Zeroing its best early month leaves {excluding}/year. In 2021–November 2026 the record averaged {recent}.
 
 ![Cumulative modeled P&L](assets/spp-tcr-performance.png)
 
@@ -137,8 +144,8 @@ In 2018–2020 the record averaged $500,441/year and Sharpe 1.385. Zeroing its b
         chart = page.add_axes([.08, .46, .84, .27])
         chart.imshow(plt.imread(assets / "spp-tcr-performance.png"))
         chart.axis("off")
-        page.text(.09, .41, "2018–2020: $500,441/year at 1.385 Sharpe", fontsize=12)
-        page.text(.09, .38, "2021–November 2026: $2,041,686/year at 2.461 Sharpe", fontsize=12)
+        page.text(.09, .41, f"2018–2020   {early}", fontsize=12)
+        page.text(.09, .38, f"2021–November 2026   {recent}", fontsize=12)
         page.text(.09, .32, f"Modeled drawdown: {monthly_dd} monthly and {daily_dd} daily.", fontsize=11)
         page.text(.09, .27, textwrap.fill(basis, 85), va="top", fontsize=10, linespacing=1.5)
         page.text(.09, .08, "James Kim, PhD  ·  CurrentIQ LLC  ·  james@currentiq.app", fontsize=10)

@@ -2,10 +2,10 @@
 
 | Case | Time axis | Finding |
 |---|---|---:|
-| May 2023 | Delivery month | −$266,274, the worst delivery month |
-| February 24–May 17, 2026 | Daily modeled account | −$310,635 at the April 6 trough, recovery on May 17 |
+| May 2023 | Delivery month | −$256,409, the worst delivery month |
+| February 24–May 17, 2026 | Daily modeled account | −$288,229 maximum drawdown during the original stress window |
 
-The historical funding requirement peaked at **$5,635,965 on September 18, 2025**. The model assumes ordinary collateral eligibility. The execution model determines both the position sizes that deliver and the realized cash-flow path.
+The largest daily drawdown over the full record was $289,004 on July 11, 2023, with recovery on August 20. The historical funding requirement peaked at **$5,636,189 on September 18, 2025**. The model assumes ordinary collateral eligibility. The execution model determines both the position sizes that deliver and the realized cash-flow path.
 
 ![SPP modeled stress paths](stress.png)
 
