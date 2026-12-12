@@ -1033,6 +1033,7 @@
     }
   },
   "2027-01": {
+    "strategy": "credit_frequency",
     "status": "preparation",
     "rounds": {
       "1": {

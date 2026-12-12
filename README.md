@@ -12,30 +12,30 @@ January 2018–November 2026 · 107 delivery months · 169 auction rounds · his
 
 | Portfolio | Modeled P&L | Maximum modeled daily drawdown |
 | --- | ---: | ---: |
-| **7× monthly congestion matching** | **$14,601,335** | **$289,004** |
+| **credit_frequency** | **$24,858,040** | **$246,701** |
 
-Annualized modeled P&L was **$1,637,533**. Peak modeled funding was **$5,636,189**. Maximum drawdown by delivery month was **$256,409**. [Summary](data/core/summary.csv) · [Funding and stress tests](data/risk/stress.md)
+Annualized modeled P&L was **$2,787,818**. Peak modeled funding was **$4,822,535**. Maximum drawdown by delivery month was **$154,724**. [Summary](data/core/summary.csv) · [Funding and stress tests](data/risk/stress.md)
 
 ### Annual results
 
 | Period | Modeled P&L |
 | --- | ---: |
-| 2018 | $195,217 |
-| 2019 | $949,545 |
-| 2020 | $659,407 |
-| 2021 | $3,165,973 |
-| 2022 | $2,160,354 |
-| 2023 | $2,995,338 |
-| 2024 | $1,684,664 |
-| 2025 | $1,075,425 |
-| 2026 through 2026-11 | $1,715,410 |
-| **Total** | **$14,601,335** |
+| 2018 | $767,707 |
+| 2019 | $1,405,434 |
+| 2020 | $1,106,973 |
+| 2021 | $5,744,362 |
+| 2022 | $4,326,601 |
+| 2023 | $5,015,347 |
+| 2024 | $1,964,568 |
+| 2025 | $2,160,165 |
+| 2026 through 2026-11 | $2,366,883 |
+| **Total** | **$24,858,040** |
 
 ### Annualized monthly P&L Sharpe
 
-**2.186** across all 107 months, including nine scheduled idle Junes. In 2018–2020 the strategy earned **$601,390/year at 1.640 Sharpe**. In 2021–November 2026 it earned **$2,162,901/year at 2.561 Sharpe**. [Calculation source](data/core/monthly.csv)
+**2.679** across all 107 months, including nine scheduled idle Junes. In 2018–2020 the strategy earned **$1,093,371/year at 3.188 Sharpe**. In 2021–November 2026 it earned **$3,646,973/year at 3.087 Sharpe**. [Calculation source](data/core/monthly.csv)
 
-These hypothetical results use 35% exact-product and 52.5% shared non-hub endpoint caps, published clearing prices and assumed ordinary collateral eligibility. P&L includes funding shortfalls, paybacks, auction fees and financing. November 2026 includes estimated settlement adjustments. Actual awards and costs can differ. The strategy was selected retrospectively from 147 sizing cases. The December 11, 2026 restatement uses the original submitted bids. [Accounting and fill assumptions](data/core/README.md)
+These hypothetical results use 35% exact-product and 52.5% shared non-hub endpoint caps, published clearing prices and assumed ordinary collateral eligibility. P&L includes funding shortfalls, paybacks and modeled auction fees. Financing, price impact and fixed overhead are excluded. Fees before 2021 are set to zero. November 2026 uses estimated settlement adjustments. Selection used the full history. Actual awards and costs can differ. On December 11, 2026, CurrentIQ replaced the strategy for the full historical series and both planned January rounds. No forward results were replaced. [Accounting and fill assumptions](data/core/README.md)
 
 ## Data and verification
 

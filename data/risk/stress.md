@@ -1,12 +1,14 @@
-# Risk and stress tests
+# SPP TCR risk and funding
 
-| Case | Time axis | Finding |
-|---|---|---:|
-| May 2023 | Delivery month | −$256,409, the worst delivery month |
-| February 24–May 17, 2026 | Daily modeled account | −$288,229 maximum drawdown during the original stress window |
+The credit_frequency simulation retains the original two stress windows to make comparisons possible. Both use the same cash flows as the [monthly record](../core/monthly.csv).
 
-The largest daily drawdown over the full record was $289,004 on July 11, 2023, with recovery on August 20. The historical funding requirement peaked at **$5,636,189 on September 18, 2025**. The model assumes ordinary collateral eligibility. The execution model determines both the position sizes that deliver and the realized cash-flow path.
+| Window | Result |
+| --- | --- |
+| May 2023 | The worst delivery month lost $154,724. |
+| February 24–May 17, 2026 | Net gain of $209,272. Drawdown reached $81,109. The largest one-day loss was $24,012 on March 17. |
 
-![SPP modeled stress paths](stress.png)
+![Daily drawdown from the prior account peak](stress.png)
 
-[Case data](stress.csv) · [Daily funding](funding.csv) · [Methodology](README.md)
+Across the full history, the daily account fell **$246,701** from its March 14, 2019 peak to May 15, 2019. It recovered on May 28. [Daily record](daily.csv)
+
+Peak modeled funding was **$4,822,535 on April 19, 2021** against a $5 million account. The simulation reserves submitted bids in full before delivery, carries award credit to 21 days after month-end and delays reuse of daily gains by 134 days. This assumes ordinary collateral eligibility. [Funding record](funding.csv) · [Stress results](stress.csv) · [Method](README.md)

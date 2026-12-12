@@ -48,8 +48,8 @@ def render(root=ROOT):
     excluding = dollars((sum(pnls[:36])-max(pnls[:36]))/3)
     basis = ("These hypothetical results use 35% exact-product and 52.5% shared non-hub endpoint caps, "
              "published clearing prices and assumed ordinary collateral eligibility. P&L includes funding shortfalls, "
-             "paybacks, auction fees and financing. November 2026 includes estimated settlement adjustments. "
-             "Actual awards and costs can differ. The strategy was selected retrospectively from 147 sizing cases.")
+             "paybacks and modeled auction fees. Financing, price impact and fixed overhead are excluded. "
+             "Fees before 2021 are set to zero. November 2026 uses estimated settlement adjustments. Selection used the full history. Actual awards and costs can differ.")
     readme = f"""# CurrentIQ | SPP TCR Trading
 
 **Systematic electricity-market trading research for capital and execution partners.**
@@ -64,7 +64,7 @@ January 2018–November 2026 · 107 delivery months · 169 auction rounds · his
 
 | Portfolio | Modeled P&L | Maximum modeled daily drawdown |
 | --- | ---: | ---: |
-| **7× monthly congestion matching** | **{total}** | **{daily_dd}** |
+| **credit_frequency** | **{total}** | **{daily_dd}** |
 
 Annualized modeled P&L was **{annualized}**. Peak modeled funding was **{funding}**. Maximum drawdown by delivery month was **{monthly_dd}**. [Summary](data/core/summary.csv) · [Funding and stress tests](data/risk/stress.md)
 
@@ -79,7 +79,7 @@ Annualized modeled P&L was **{annualized}**. Peak modeled funding was **{funding
 
 **{sharpe:.3f}** across all 107 months, including nine scheduled idle Junes. In 2018–2020 the strategy earned **{early}**. In 2021–November 2026 it earned **{recent}**. [Calculation source](data/core/monthly.csv)
 
-{basis} The December 11, 2026 restatement uses the original submitted bids. [Accounting and fill assumptions](data/core/README.md)
+{basis} On December 11, 2026, CurrentIQ replaced the strategy for the full historical series and both planned January rounds. No forward results were replaced. [Accounting and fill assumptions](data/core/README.md)
 
 ## Data and verification
 
@@ -98,7 +98,7 @@ Begin with a technical review of how the portfolio fits your execution, settleme
     (root / "README.md").write_text(readme, encoding="utf-8")
     (docs / "spp-tcr-investor-overview.md").write_text(f"""# CurrentIQ | SPP TCR investor overview
 
-January 2018–November 2026 historical simulation. The 7× strategy compares historical day-ahead congestion patterns at similar nodes to decide when to change a bid's quantity. The replay freezes the original bid prices.
+January 2018–November 2026 historical simulation. The credit_frequency strategy allocates a $5 million modeled account using expected award quantities, historical award frequency and collateral per MWh. It shifts toward lower downside risk when margins weaken.
 
 | Metric | Value |
 | --- | ---: |
@@ -139,15 +139,18 @@ In 2018–2020 the record averaged {early}. Zeroing its best early month leaves 
     with PdfPages(docs / "currentiq-spp-tcr-investor-brief.pdf") as pdf:
         page = plt.figure(figsize=(8.3, 11.7), facecolor="white")
         page.text(.09, .91, "CurrentIQ  |  SPP TCR Trading", fontsize=24, weight="bold", color="#173b52")
-        page.text(.09, .85, "Historical simulation  ·  January 2018–November 2026", fontsize=12)
-        page.text(.09, .78, f"{annualized}/year     {sharpe:.3f} Sharpe     {funding} peak funding", fontsize=14, weight="bold")
+        page.text(.09, .865, "credit_frequency   /   Historical simulation   /   Jan 2018–Nov 2026", fontsize=12, color="#175f81")
+        page.text(.09, .833, "Bid allocation reflects expected awards, collateral needs and downside risk.", fontsize=10)
+        for left, label, val in ((.09, "Annualized modeled P&L", annualized), (.43, "Sharpe", f"{sharpe:.3f}"), (.64, "Peak funding", funding)):
+            page.text(left, .777, label, fontsize=10, color="#526878")
+            page.text(left, .746, val, fontsize=17, color="#173b52", weight="bold")
         chart = page.add_axes([.08, .46, .84, .27])
         chart.imshow(plt.imread(assets / "spp-tcr-performance.png"))
         chart.axis("off")
         page.text(.09, .41, f"2018–2020   {early}", fontsize=12)
         page.text(.09, .38, f"2021–November 2026   {recent}", fontsize=12)
-        page.text(.09, .32, f"Modeled drawdown: {monthly_dd} monthly and {daily_dd} daily.", fontsize=11)
-        page.text(.09, .27, textwrap.fill(basis, 85), va="top", fontsize=10, linespacing=1.5)
+        page.text(.09, .32, f"Maximum modeled drawdown was {monthly_dd} monthly and {daily_dd} daily.", fontsize=11)
+        page.text(.09, .285, textwrap.fill(basis, 84), va="top", fontsize=10, linespacing=1.5)
         page.text(.09, .08, "James Kim, PhD  ·  CurrentIQ LLC  ·  james@currentiq.app", fontsize=10)
         pdf.savefig(page)
         plt.close(page)
@@ -155,11 +158,12 @@ In 2018–2020 the record averaged {early}. Zeroing its best early month leaves 
     files = [
         "data/core/README.md", "data/core/monthly.csv", "data/core/summary.csv", "data/risk/README.md",
         "data/risk/daily.csv", "data/risk/funding.csv", "data/risk/stress.csv", "data/risk/stress_daily.csv",
-        "data/risk/stress_details.csv", "data/risk/stress_monthly.csv",
+        "data/risk/stress_details.csv", "data/risk/stress_monthly.csv", "data/risk/stress.md", "data/risk/stress.png",
     ]
     with ZipFile(docs / "source-snapshot.zip", "w", ZIP_DEFLATED) as snapshot:
         for name in files:
-            snapshot.write(root / name, arcname=name)
+            payload = (root / name).read_bytes()
+            snapshot.writestr(name, payload if name.endswith(".png") else payload.replace(b"\r\n", b"\n"))
 
 
 if __name__ == "__main__":

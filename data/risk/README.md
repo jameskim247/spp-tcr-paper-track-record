@@ -1,6 +1,6 @@
 # Risk
 
-The same 7× strategy and simulated fills feed the performance and risk records.
+The same credit_frequency strategy and simulated fills feed the performance and risk records.
 
 - [Risk cases and funding](stress.md) explains both cases and the funding measure.
 - [Case summary](stress.csv), [May 2023 delivery month](stress_monthly.csv), [February–May 2026 daily account](stress_daily.csv) and [case details](stress_details.csv) show the underlying rows.
