@@ -7,3 +7,5 @@ Reversal $150K (Standard fills) models award depth and limits correlated congest
 Net trading P&L equals congestion settlement plus signed auction acquisition P&L, less settlement funding shortfall and auction fees, plus subsequent settlement payback. Financing is zero throughout. Price impact and fixed overhead are excluded. The model assumes zero fees before 2021. Positive acquisition P&L represents a credit. The monthly drawdown uses cumulative delivery-month P&L starting from zero. Sharpe is the mean monthly dollar P&L divided by its sample standard deviation, times √12, against zero. [Daily risk and funding](../risk/README.md)
 
 Every CSV row includes `proof_id`, the SHA-256 of the other fields encoded as compact, sorted-key JSON using their exact CSV strings. The row hash checks file integrity. A separate signed timestamp is the evidence of a prospective decision. [Proof guide](../../proof/README.md)
+
+The standalone January 2027 round-two paper test uses inferred location eligibility. Round one was missed, so January is excluded from monthly P&L and Sharpe. [Registration](../../STATUS.md)

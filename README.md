@@ -50,3 +50,7 @@ Run `python3 scripts/verify.py` and `python3 scripts/verify_risk.py` to verify h
 Begin with a technical review of how the portfolio fits your execution, settlement, credit and risk limits.
 
 **James Kim, PhD · CurrentIQ LLC · [james@currentiq.app](mailto:james@currentiq.app)** · [currentiq.app](https://currentiq.app)
+
+### January 2027 paper test
+
+Round one was missed. Round two starts flat and uses the historical eligibility approximation based on three prior price reports. January remains incomplete and excluded from monthly performance. Inferred eligibility can accept invalid paths or reject valid ones. Live trading requires official EESL and SOURCE_SINK exports. [Test registration and limitations](STATUS.md)

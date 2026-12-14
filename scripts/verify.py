@@ -53,10 +53,19 @@ def check(value, expected, tolerance=0.001):
         raise ValueError(f"Expected {expected}, found {value}")
 
 
+JANUARY_TEST = {'scope': 'standalone_paper', 'eligibility': 'three_prior_price_reports', 'prior_round': 'missed', 'prior_recorded_at': '2026-12-14T22:10:01.160370+00:00', 'live_eligible': False}
+
+
 def verify_schedule(root):
     from receipts import verify_timestamp
 
     schedule = json.loads((root / "proof/schedule.json").read_bytes())
+    january = schedule["2027-01"]
+    first, second = (january["rounds"][k] for k in ("1","2"))
+    if (january["status"] != "incomplete" or first["status"] != "missed"
+            or first.get("recorded_at") != JANUARY_TEST["prior_recorded_at"]
+            or second.get("paper_test") != JANUARY_TEST or second["paper_test"]["live_eligible"] is not False):
+        raise ValueError("January is an incomplete delivery with a standalone round-two paper test")
     historical = [month for month in schedule if month in HISTORY]
     if historical != HISTORY:
         raise ValueError("Missing or misordered historical calendar months")
@@ -91,6 +100,8 @@ def verify_schedule(root):
                     or not opens <= cutoff < closes or event["calendar_url"] != CALENDAR
                     or not SHA.fullmatch(event["calendar_sha256"])):
                 raise ValueError(f"Bad calendar registration for {month} round {round_no}")
+            if "paper_test" in event and (month, round_no) != ("2027-01","2"):
+                raise ValueError("Unexpected standalone test")
             state = event["status"]
             if state == "missed":
                 recorded = datetime.fromisoformat(event["recorded_at"])
@@ -103,6 +114,8 @@ def verify_schedule(root):
                 receipt = commitment.with_suffix(".tsr")
                 referenced.update((commitment.name, receipt.name))
                 manifest = json.loads(commitment.read_bytes())
+                if manifest.get("paper_test") != event.get("paper_test"):
+                    raise ValueError("Paper eligibility disclosure differs from commitment")
                 digest = manifest["commitment"]
                 if (manifest["delivery_month"] != month or str(manifest["round"]) != round_no
                         or not SHA.fullmatch(digest) or digest != event["commitment"]
