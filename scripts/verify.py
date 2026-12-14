@@ -81,7 +81,7 @@ def verify_schedule(root):
                 raise ValueError(f"Invalid historical round status for {month}")
             count += len(rounds)
             continue
-        if record.get("strategy") != "credit_frequency":
+        if record.get("strategy") != "reversal_150k":
             raise ValueError("Unexpected forward strategy")
         if status not in ("preparation", "incomplete", "settled"):
             raise ValueError(f"Invalid forward month status for {month}")
@@ -164,7 +164,7 @@ def verify(root=ROOT):
         if month in settled and settled[month] != row["proof_id"]:
             raise ValueError(f"Settlement proof differs for {month}")
         if financing != 0:
-            raise ValueError("Financing must be zero for credit_frequency")
+            raise ValueError("Financing must be zero for reversal_150k")
         check(net, payout + price - shortfall + payback - fee - financing)
         equity += net
         peak = max(0.0, peak, equity)

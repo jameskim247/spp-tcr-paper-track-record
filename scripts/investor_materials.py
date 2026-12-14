@@ -49,7 +49,7 @@ def render(root=ROOT):
     basis = ("These hypothetical results use 35% exact-product and 52.5% shared non-hub endpoint caps, "
              "published clearing prices and assumed ordinary collateral eligibility. P&L includes funding shortfalls, "
              "paybacks and modeled auction fees. Financing, price impact and fixed overhead are excluded. "
-             "Fees before 2021 are set to zero. November 2026 uses estimated settlement adjustments. Selection used the full history. Actual awards and costs can differ.")
+             "Fees before 2021 are set to zero. Historical location eligibility is inferred. Some November 2026 adjustments are estimated. The full history informed selection. Actual awards and costs can differ.")
     readme = f"""# CurrentIQ | SPP TCR Trading
 
 **Systematic electricity-market trading research for capital and execution partners.**
@@ -64,7 +64,7 @@ January 2018–November 2026 · 107 delivery months · 169 auction rounds · his
 
 | Portfolio | Modeled P&L | Maximum modeled daily drawdown |
 | --- | ---: | ---: |
-| **credit_frequency** | **{total}** | **{daily_dd}** |
+| **Reversal $150K (Standard fills)** | **{total}** | **{daily_dd}** |
 
 Annualized modeled P&L was **{annualized}**. Peak modeled funding was **{funding}**. Maximum drawdown by delivery month was **{monthly_dd}**. [Summary](data/core/summary.csv) · [Funding and stress tests](data/risk/stress.md)
 
@@ -79,7 +79,7 @@ Annualized modeled P&L was **{annualized}**. Peak modeled funding was **{funding
 
 **{sharpe:.3f}** across all 107 months, including nine scheduled idle Junes. In 2018–2020 the strategy earned **{early}**. In 2021–November 2026 it earned **{recent}**. [Calculation source](data/core/monthly.csv)
 
-{basis} On December 11, 2026, CurrentIQ replaced the strategy for the full historical series and both planned January rounds. No forward results were replaced. [Accounting and fill assumptions](data/core/README.md)
+{basis} On December 14, 2026, CurrentIQ replaced the strategy for the full historical series and both planned January rounds. The change followed the opening of round 1 and preceded its cutoff. No forward results were replaced. [Revision](proof/revisions/2026-12-14.md). [Accounting and fill assumptions](data/core/README.md)
 
 ## Data and verification
 
@@ -98,7 +98,7 @@ Begin with a technical review of how the portfolio fits your execution, settleme
     (root / "README.md").write_text(readme, encoding="utf-8")
     (docs / "spp-tcr-investor-overview.md").write_text(f"""# CurrentIQ | SPP TCR investor overview
 
-January 2018–November 2026 historical simulation. The credit_frequency strategy allocates a $5 million modeled account using expected award quantities, historical award frequency and collateral per MWh. It shifts toward lower downside risk when margins weaken.
+January 2018–November 2026 historical simulation. Reversal $150K (Standard fills) sizes a $5 million simulated account using estimated award depth, correlated congestion risk and a $150,000 modeled reversal budget per source and per sink. That budget does not cap portfolio losses.
 
 | Metric | Value |
 | --- | ---: |
@@ -139,8 +139,8 @@ In 2018–2020 the record averaged {early}. Zeroing its best early month leaves 
     with PdfPages(docs / "currentiq-spp-tcr-investor-brief.pdf") as pdf:
         page = plt.figure(figsize=(8.3, 11.7), facecolor="white")
         page.text(.09, .91, "CurrentIQ  |  SPP TCR Trading", fontsize=24, weight="bold", color="#173b52")
-        page.text(.09, .865, "credit_frequency   /   Historical simulation   /   Jan 2018–Nov 2026", fontsize=12, color="#175f81")
-        page.text(.09, .833, "Bid allocation reflects expected awards, collateral needs and downside risk.", fontsize=10)
+        page.text(.09, .865, "Reversal $150K (Standard fills)   /   Historical simulation   /   Jan 2018–Nov 2026", fontsize=10.5, color="#175f81")
+        page.text(.09, .833, "Separate source and sink stress limits manage congestion reversal risk.", fontsize=10)
         for left, label, val in ((.09, "Annualized modeled P&L", annualized), (.43, "Sharpe", f"{sharpe:.3f}"), (.64, "Peak funding", funding)):
             page.text(left, .777, label, fontsize=10, color="#526878")
             page.text(left, .746, val, fontsize=17, color="#173b52", weight="bold")
@@ -150,7 +150,7 @@ In 2018–2020 the record averaged {early}. Zeroing its best early month leaves 
         page.text(.09, .41, f"2018–2020   {early}", fontsize=12)
         page.text(.09, .38, f"2021–November 2026   {recent}", fontsize=12)
         page.text(.09, .32, f"Maximum modeled drawdown was {monthly_dd} monthly and {daily_dd} daily.", fontsize=11)
-        page.text(.09, .285, textwrap.fill(basis, 84), va="top", fontsize=10, linespacing=1.5)
+        page.text(.09, .285, textwrap.fill(basis, 91), va="top", fontsize=9.6, linespacing=1.38)
         page.text(.09, .08, "James Kim, PhD  ·  CurrentIQ LLC  ·  james@currentiq.app", fontsize=10)
         pdf.savefig(page)
         plt.close(page)

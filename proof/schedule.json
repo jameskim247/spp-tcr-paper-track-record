@@ -1033,7 +1033,7 @@
     }
   },
   "2027-01": {
-    "strategy": "credit_frequency",
+    "strategy": "reversal_150k",
     "status": "preparation",
     "rounds": {
       "1": {

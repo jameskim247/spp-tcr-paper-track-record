@@ -1,2 +1,2 @@
 first_delivery_month,last_delivery_month,calendar_month_count,modeled_total_net_trading_pnl_usd,modeled_annualized_net_trading_pnl_usd,annualized_pnl_sharpe,max_monthly_pnl_drawdown_usd,max_daily_pnl_drawdown_usd,peak_modeled_funding_usd,proof_id
-2018-01,2026-11,107,24858039.570824,2787817.521962,2.678583,-154724.385165,-246701.033107,4822535.138708,1e1c3d364d04038f64f165fb4e38372243264768595ed3754c5ea03cfc0124c1
+2018-01,2026-11,107,19984034.478004,2241200.128374,2.780593,-100704.391234,-182640.013889,4807488.469948,c735f3527536d2d32ca6aeedae822d699bdeae0d32728d6195bd644412ed8b7d
