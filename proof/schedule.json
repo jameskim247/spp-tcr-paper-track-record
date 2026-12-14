@@ -1034,7 +1034,7 @@
   },
   "2027-01": {
     "strategy": "reversal_150k",
-    "status": "preparation",
+    "status": "incomplete",
     "rounds": {
       "1": {
         "opens": "2026-12-11T09:00:00-06:00",
@@ -1042,7 +1042,8 @@
         "closes": "2026-12-14T16:00:00-06:00",
         "calendar_url": "https://portal.spp.org/pages/tcr-calendar",
         "calendar_sha256": "f1865bfd0ef67721052304c3617174ea1f952b30b5c67f2d7bdeea9a5863cb5f",
-        "status": "preparation"
+        "status": "missed",
+        "recorded_at": "2026-12-14T22:10:01.160370+00:00"
       },
       "2": {
         "opens": "2026-12-18T09:00:00-06:00",
