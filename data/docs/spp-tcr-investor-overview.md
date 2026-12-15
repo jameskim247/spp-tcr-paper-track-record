@@ -10,7 +10,7 @@ January 2023 – November 2026 · 47 delivery months · Simulated results in USD
 
 | Net P&L | Annualized Sharpe | Maximum daily drawdown |
 |---:|---:|---:|
-| **$9,791,151** | **2.879** | **-$182,640** |
+| **$9,825,502** | **2.889** | **-$182,640** |
 
 ## Cumulative P&L and drawdown
 
@@ -23,8 +23,8 @@ January 2023 – November 2026 · 47 delivery months · Simulated results in USD
 | 2023 | $4,188,604 | 3.392 | -$182,640 |
 | 2024 | $1,865,629 | 3.124 | -$131,007 |
 | 2025 | $1,861,149 | 3.266 | -$117,191 |
-| 2026 to Nov | $1,875,769 | 2.524 | -$124,824 |
-| Total | $9,791,151 | 2.879 | -$182,640 |
+| 2026 to Nov | $1,910,121 | 2.563 | -$124,824 |
+| Total | $9,825,502 | 2.889 | -$182,640 |
 
 ## Risk
 
