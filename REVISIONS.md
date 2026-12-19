@@ -1,5 +1,9 @@
 # SPP TCR simulation revisions
 
+## December 19, 2026
+
+The record is under revision. A review of the execution assumptions found that the modeled fill volumes may not be achievable under competitive auction clearing. The published figures are unchanged for now and should not be relied on as representative of expected performance. A revised record will replace them when the review is complete.
+
 ## December 15, 2026
 
 The December 11 SPP East funding report changed the modeled daily uplift and monthly payback. We applied the same reconciliation rule to gains and losses. Orders, modeled awards, auction prices, service fees and sizing stayed fixed.
