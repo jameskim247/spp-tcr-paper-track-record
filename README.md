@@ -4,7 +4,7 @@
 
 [Investor brief (PDF)](data/docs/currentiq-spp-tcr-investor-brief.pdf) · [Investor overview](data/docs/spp-tcr-investor-overview.md)
 
-> **Under revision (December 19, 2026).** A review of the execution assumptions behind these simulated results found that the modeled fill volumes may not be achievable under competitive auction clearing. The figures below should not be relied on as representative of expected performance. They will be replaced when the review is complete.
+> **Restated December 20, 2026.** Results through November 2026 are retrospective. The model fills strictly competitive bids at historical prices. Actual awards, prices and returns may differ. This replaces the prior participation replay. Sizing now accounts for valuation, funding pressure and source concentration. Competing demand could materially reduce profit or cause losses. The January partial cycle is excluded.
 
 ## Performance
 
@@ -12,7 +12,7 @@ January 2023 – November 2026 · 47 delivery months · Simulated results in USD
 
 | Net P&L | Annualized Sharpe | Maximum daily drawdown |
 |---:|---:|---:|
-| **$9,825,502** | **2.889** | **-$182,640** |
+| **$9,907,157** | **3.395** | **-$213,983** |
 
 ## Cumulative P&L and drawdown
 
@@ -22,15 +22,15 @@ January 2023 – November 2026 · 47 delivery months · Simulated results in USD
 
 | Period | Net P&L | Sharpe | Maximum daily drawdown |
 |---|---:|---:|---:|
-| 2023 | $4,188,604 | 3.392 | -$182,640 |
-| 2024 | $1,865,629 | 3.124 | -$131,007 |
-| 2025 | $1,861,149 | 3.266 | -$117,191 |
-| 2026 to Nov | $1,910,121 | 2.563 | -$124,824 |
-| Total | $9,825,502 | 2.889 | -$182,640 |
+| 2023 | $3,303,906 | 3.795 | -$213,426 |
+| 2024 | $2,182,911 | 4.454 | -$149,017 |
+| 2025 | $1,758,898 | 2.570 | -$213,983 |
+| 2026 to Nov | $2,661,442 | 3.254 | -$140,540 |
+| Total | $9,907,157 | 3.395 | -$213,983 |
 
 ## Risk
 
-The worst day was February 20, 2025 (-$73,441). The weakest month was May 2023 (-$100,704). [Annual risk breakdown](data/risk/stress.csv)
+The worst day was December 05, 2024 (-$139,431). The weakest month was May 2023 (-$107,283). [Annual risk breakdown](data/risk/stress.csv)
 
 P&L includes modeled fees and settlement adjustments. Financing, price impact and overhead are excluded.
 
