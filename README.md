@@ -1,39 +1,36 @@
-# CurrentIQ | SPP TCR Trading
+# CurrentIQ · SPP TCR Trading
 
-**Systematic electricity-market trading research for capital and execution partners.**
+The strategy evaluates congestion prices across successive auction rounds and carries awarded positions to delivery.
 
-[Investor brief (PDF)](data/docs/currentiq-spp-tcr-investor-brief.pdf) · [Investor overview](data/docs/spp-tcr-investor-overview.md)
+**Simulated results · January 1, 2023 – November 30, 2026 · 47 months**  
+After modeled auction execution and settlement charges. We selected this strategy after reviewing the historical period.
 
-> **Restated December 20, 2026.** Results through November 2026 are retrospective. The model fills strictly competitive bids at historical prices. Actual awards, prices and returns may differ. This replaces the prior participation replay. Sizing now accounts for valuation, funding pressure and source concentration. Competing demand could materially reduce profit or cause losses. The January partial cycle is excluded.
+[One-page brief](investor-brief.pdf) · [Records and CSV guide](data/README.md) · [Methodology](methodology.md) · [All markets](https://github.com/jameskim247/currentiq-ftr-trading)
 
-## Performance
+## Results
 
-January 2023 – November 2026 · 47 delivery months · Simulated results in USD
+| Strategy | P&L / year | Sharpe | ROC | Max drawdown | Worst month | Positive months |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **[Core](data/strategies/core/monthly.csv)** | $1,054,588 | 2.79 | 36.37% | -6.53% | -$189,319 | 37 / 47 |
 
-| Net P&L | Annualized Sharpe | Maximum daily drawdown |
-|---:|---:|---:|
-| **$9,907,157** | **3.395** | **-$213,983** |
+P&L, Sharpe and return on capital (ROC) are annualized. The largest month-end drawdown was -$189,319 on $2,900,000 of modeled funding. Intramonth losses can be larger.
 
-## Cumulative P&L and drawdown
+![Cumulative simulated P&L and month-end drawdown](assets/performance.png)
 
-![Daily cumulative P&L and drawdown](data/docs/assets/performance.svg)
+## Trading P&L by year
 
-## Annual results
+| Strategy | 2023 | 2024 | 2025 | 2026 to Nov | Total |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Core | $1,286,216 | $1,201,779 | $602,616 | $1,039,858 | $4,130,470 |
 
-| Period | Net P&L | Sharpe | Maximum daily drawdown |
-|---|---:|---:|---:|
-| 2023 | $3,303,906 | 3.795 | -$213,426 |
-| 2024 | $2,182,911 | 4.454 | -$149,017 |
-| 2025 | $1,758,898 | 2.570 | -$213,983 |
-| 2026 to Nov | $2,661,442 | 3.254 | -$140,540 |
-| Total | $9,907,157 | 3.395 | -$213,983 |
+Each year shows the actual period covered. The 2026 column is a partial year.
 
-## Risk
+[Monthly](data/strategies/core/monthly.csv) · [Annual](data/strategies/core/annual.csv) · [Capital](data/strategies/core/capital.csv) · [Daily](data/strategies/core/daily.csv) · [Weekly](data/strategies/core/weekly.csv)
 
-The worst day was December 05, 2024 (-$139,431). The weakest month was May 2023 (-$107,283). [Annual risk breakdown](data/risk/stress.csv)
+## Risks and coverage
 
-P&L includes modeled fees and settlement adjustments. Financing, price impact and overhead are excluded.
+The model estimates competitive demand without complete original bid curves. Funding assumes ordinary collateral eligibility. Neither participation nor this funding route is established.
 
-## Data
+Historical simulations cannot establish executable volume or future returns. Only independently verified observations from this same strategy may extend the record. No prospective results are included.
 
-[Daily](data/core/daily.csv) · [Weekly](data/core/weekly.csv) · [Monthly](data/core/monthly.csv) · [Summary](data/core/summary.csv)
+[Contact CurrentIQ](mailto:info@currentiq.app) · [CurrentIQ](https://currentiq.app/)
