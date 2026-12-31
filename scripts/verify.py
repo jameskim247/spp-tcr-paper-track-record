@@ -10,7 +10,7 @@ import re
 import statistics
 
 PRODUCT = "SPP TCR"
-CONTENT = "3391d8c8eecde6e8db0094546f3daf75a1cd6fa90fbe44b44cc53549c2e86243"
+CONTENT = "1bd6c188bab02851886f4119f80337ef6fb8a0d746e729a214cbfe1e0d3d5e6b"
 PROVISIONAL = ()
 PAPER_MONTHS = ()
 

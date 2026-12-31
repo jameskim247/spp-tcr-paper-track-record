@@ -6,6 +6,8 @@ The historical simulation covers 47 delivery months from January 2023 through No
 
 Multiple rounds for a delivery month contribute to one result. June has no monthly bids and remains in each calendar year at zero. The simulation estimates competing demand without complete bid curves. Funding assumes ordinary collateral eligibility.
 
+September 2023 matched exactly. In September 2024 and 2025, absolute changes in individual starting bids totaled 3.4% and 4.3% of original MW.
+
 The model estimates partial awards and changes in clearing prices. Published prices alone do not determine available volume. For each delivery, the calculation multiplies modeled awards by the congestion settlement less auction costs, payout reductions and applicable per-unit fees. It deducts bid charges even on unfilled orders where applicable. The figures exclude corporate overhead and income on idle cash.
 
 ## Performance measures
